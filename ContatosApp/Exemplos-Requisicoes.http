@@ -1,0 +1,149 @@
+# API de Contatos - Exemplos de Requisições HTTP
+
+@baseUrl = http://localhost:5259/api
+
+### 1. Listar todos os contatos ativos
+GET {{baseUrl}}/contatos
+Accept: application/json
+
+###
+
+### 2. Obter detalhes de um contato específico
+GET {{baseUrl}}/contatos/1
+Accept: application/json
+
+###
+
+### 3. Criar novo contato - João Silva (Válido)
+POST {{baseUrl}}/contatos
+Content-Type: application/json
+
+{
+  "nome": "João Silva",
+  "dataNascimento": "1990-05-15",
+  "sexo": "M"
+}
+
+###
+
+### 4. Criar novo contato - Maria Santos (Válido)
+POST {{baseUrl}}/contatos
+Content-Type: application/json
+
+{
+  "nome": "Maria Santos",
+  "dataNascimento": "1995-08-20",
+  "sexo": "F"
+}
+
+###
+
+### 5. Criar novo contato - Pedro Oliveira (Válido)
+POST {{baseUrl}}/contatos
+Content-Type: application/json
+
+{
+  "nome": "Pedro Oliveira",
+  "dataNascimento": "1988-12-10",
+  "sexo": "M"
+}
+
+###
+
+### 6. Criar contato INVÁLIDO - Menor de idade (deve falhar)
+POST {{baseUrl}}/contatos
+Content-Type: application/json
+
+{
+  "nome": "Criança Silva",
+  "dataNascimento": "2010-01-01",
+  "sexo": "M"
+}
+
+###
+
+### 7. Criar contato INVÁLIDO - Data futura (deve falhar)
+POST {{baseUrl}}/contatos
+Content-Type: application/json
+
+{
+  "nome": "Futuro Silva",
+  "dataNascimento": "2030-01-01",
+  "sexo": "M"
+}
+
+###
+
+### 8. Criar contato INVÁLIDO - Sexo inválido (deve falhar)
+POST {{baseUrl}}/contatos
+Content-Type: application/json
+
+{
+  "nome": "Teste Silva",
+  "dataNascimento": "1990-01-01",
+  "sexo": "X"
+}
+
+###
+
+### 9. Criar contato INVÁLIDO - Nome vazio (deve falhar)
+POST {{baseUrl}}/contatos
+Content-Type: application/json
+
+{
+  "nome": "",
+  "dataNascimento": "1990-01-01",
+  "sexo": "M"
+}
+
+###
+
+### 10. Atualizar contato existente
+PUT {{baseUrl}}/contatos/1
+Content-Type: application/json
+
+{
+  "nome": "João Silva Santos",
+  "dataNascimento": "1990-05-15",
+  "sexo": "M"
+}
+
+###
+
+### 11. Atualizar contato inexistente (deve retornar 404)
+PUT {{baseUrl}}/contatos/999
+Content-Type: application/json
+
+{
+  "nome": "Inexistente",
+  "dataNascimento": "1990-01-01",
+  "sexo": "M"
+}
+
+###
+
+### 12. Desativar um contato (soft delete)
+PATCH {{baseUrl}}/contatos/1/desativar
+
+###
+
+### 13. Tentar desativar contato inexistente (deve retornar 404)
+PATCH {{baseUrl}}/contatos/999/desativar
+
+###
+
+### 14. Excluir contato permanentemente
+DELETE {{baseUrl}}/contatos/2
+
+###
+
+### 15. Tentar excluir contato inexistente (deve retornar 404)
+DELETE {{baseUrl}}/contatos/999
+
+###
+
+### 16. Listar todos os contatos ativos (após desativar/excluir alguns)
+GET {{baseUrl}}/contatos
+Accept: application/json
+
+###

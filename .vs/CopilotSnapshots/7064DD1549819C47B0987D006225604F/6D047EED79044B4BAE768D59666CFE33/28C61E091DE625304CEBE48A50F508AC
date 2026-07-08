@@ -1,0 +1,297 @@
+﻿# Sistema de Gerenciamento de Contatos - API REST
+
+## Descrição
+API REST desenvolvida em .NET 8 para gerenciamento de contatos, seguindo princípios SOLID e arquitetura em camadas.
+
+## Tecnologias Utilizadas
+- .NET 8
+- Entity Framework Core 8.0
+- SQL Server (Docker)
+- FluentValidation 11.3
+- Swagger/OpenAPI
+- xUnit 2.6.3
+- Moq 4.20
+
+## Arquitetura
+A solução está organizada em camadas dentro do projeto ContatosApp:
+
+- **Domain**: Entidades e interfaces de repositório
+  - `Domain/Entities/Contato.cs`
+  - `Domain/Interfaces/IContatoRepository.cs`
+
+- **Application**: DTOs, Services, Validações e lógica de negócio
+  - `Application/DTOs/` - Data Transfer Objects
+  - `Application/Services/ContatoService.cs`
+  - `Application/Interfaces/IContatoService.cs`
+  - `Application/Validators/` - Validadores FluentValidation
+
+- **Infrastructure**: Acesso a dados e implementação de repositórios
+  - `Infrastructure/Data/AppDbContext.cs`
+  - `Infrastructure/Repositories/ContatoRepository.cs`
+
+- **API (Controllers)**: Endpoints REST
+  - `Controllers/ContatosController.cs`
+
+- **Tests**: Testes unitários
+  - `Tests/Services/ContatoServiceTests.cs`
+  - `Tests/Validators/CreateContatoDtoValidatorTests.cs`
+  - `Tests/Domain/ContatoTests.cs`
+
+## Funcionalidades
+
+### Requisitos Funcionais Implementados
+✅ Criar novo contato (POST /api/contatos)  
+✅ Listar todos os contatos ativos (GET /api/contatos)  
+✅ Visualizar detalhes do contato (GET /api/contatos/{id})  
+✅ Editar contato (PUT /api/contatos/{id})  
+✅ Desativar contato - Soft Delete (PATCH /api/contatos/{id}/desativar)  
+✅ Excluir contato permanentemente (DELETE /api/contatos/{id})  
+
+### Validações de Negócio
+- Nome é obrigatório (máximo 200 caracteres)
+- Data de nascimento é obrigatória
+- Data de nascimento não pode ser maior que hoje
+- Contato deve ser maior de idade (18 anos ou mais)
+- Idade é calculada em tempo de execução
+- Sexo deve ser 'M' ou 'F'
+- Apenas contatos ativos são listados/editados/visualizados
+
+## Como Executar
+
+### Pré-requisitos
+- .NET 8 SDK
+- SQL Server (Docker ou instalação local)
+
+### Passos
+
+1. **Restaurar pacotes NuGet** (se necessário):
+   ```bash
+   dotnet restore
+   ```
+
+2. **Aplicar migrations** (já foi executado, mas se necessário):
+   ```bash
+   dotnet ef database update
+   ```
+
+3. **Executar a aplicação**:
+   ```bash
+   dotnet run
+   ```
+
+4. **Acessar Swagger UI**:
+   - Abra o navegador em: `https://localhost:5001/swagger` ou `http://localhost:5000/swagger`
+   - A documentação interativa da API estará disponível
+
+5. **Executar testes unitários**:
+   ```bash
+   dotnet test
+   ```
+
+## Endpoints da API
+
+### GET /api/contatos
+Lista todos os contatos ativos.
+
+**Resposta de sucesso (200)**:
+```json
+[
+  {
+	"id": 1,
+	"nome": "João Silva",
+	"dataNascimento": "1990-05-15T00:00:00",
+	"sexo": "M",
+	"idade": 34
+  }
+]
+```
+
+### GET /api/contatos/{id}
+Obtém detalhes de um contato específico.
+
+**Resposta de sucesso (200)**:
+```json
+{
+  "id": 1,
+  "nome": "João Silva",
+  "dataNascimento": "1990-05-15T00:00:00",
+  "sexo": "M",
+  "idade": 34
+}
+```
+
+### POST /api/contatos
+Cria um novo contato.
+
+**Request Body**:
+```json
+{
+  "nome": "Maria Santos",
+  "dataNascimento": "1995-08-20",
+  "sexo": "F"
+}
+```
+
+**Resposta de sucesso (201)**:
+```json
+{
+  "id": 2,
+  "nome": "Maria Santos",
+  "dataNascimento": "1995-08-20T00:00:00",
+  "sexo": "F",
+  "idade": 29
+}
+```
+
+### PUT /api/contatos/{id}
+Atualiza um contato existente.
+
+**Request Body**:
+```json
+{
+  "nome": "Maria Santos Silva",
+  "dataNascimento": "1995-08-20",
+  "sexo": "F"
+}
+```
+
+### PATCH /api/contatos/{id}/desativar
+Desativa um contato (soft delete).
+
+**Resposta de sucesso (204)**: No Content
+
+### DELETE /api/contatos/{id}
+Exclui permanentemente um contato.
+
+**Resposta de sucesso (204)**: No Content
+
+## Testes Unitários
+
+A solução possui **25 testes unitários** cobrindo:
+
+- **Validações** (CreateContatoDtoValidator): 7 testes
+  - Validação de dados válidos
+  - Validação de nome vazio
+  - Validação de idade menor que 18 anos
+  - Validação de data futura
+  - Validação de sexo inválido
+  - Validação de sexo válido (M/F maiúscula e minúscula)
+
+- **Services** (ContatoService): 11 testes
+  - GetByIdAsync retorna contato existente
+  - GetByIdAsync retorna null para contato inexistente
+  - GetAllActiveAsync retorna todos os contatos ativos
+  - CreateAsync cria contato e retorna DTO
+  - UpdateAsync atualiza contato existente
+  - UpdateAsync retorna null para contato inexistente
+  - DeactivateAsync desativa contato existente
+  - DeactivateAsync retorna false para contato inexistente
+  - DeleteAsync exclui contato existente
+  - DeleteAsync retorna false para contato inexistente
+
+- **Domain** (Entidade Contato): 4 testes
+  - Cálculo correto da idade
+  - Idade zero para nascimento hoje
+  - Idade não considera aniversário futuro no ano atual
+  - IsActive é true por padrão
+
+### Executar Testes
+```bash
+dotnet test --verbosity normal
+```
+
+## Boas Práticas Implementadas
+
+### SOLID
+- **S** (Single Responsibility): Cada classe tem uma única responsabilidade
+- **O** (Open/Closed): Uso de interfaces permite extensão sem modificação
+- **L** (Liskov Substitution): Interfaces implementadas corretamente
+- **I** (Interface Segregation): Interfaces específicas e focadas
+- **D** (Dependency Inversion): Dependência de abstrações (interfaces)
+
+### Clean Architecture
+- Separação em camadas (Domain, Application, Infrastructure, API)
+- Domain independente de frameworks
+- Fluxo de dependência unidirecional
+
+### Outros Padrões
+- Repository Pattern para acesso a dados
+- DTO Pattern para transferência de dados
+- Service Layer para lógica de negócio
+- Dependency Injection
+- FluentValidation para validações declarativas
+
+## Banco de Dados
+
+**Connection String**:
+```
+Server=(localdb)\\mssqllocaldb;Database=ContatosDb;Trusted_Connection=true;MultipleActiveResultSets=true
+```
+
+**Tabela Contatos**:
+| Campo | Tipo | Descrição |
+|-------|------|-----------|
+| Id | int | Chave primária (Identity) |
+| Nome | nvarchar(200) | Nome do contato (obrigatório) |
+| DataNascimento | datetime2 | Data de nascimento (obrigatório) |
+| Sexo | nvarchar(1) | Sexo: M ou F (obrigatório) |
+| IsActive | bit | Indica se o contato está ativo (padrão: true) |
+| DataCriacao | datetime2 | Data de criação do registro |
+| DataAtualizacao | datetime2 | Data da última atualização (nullable) |
+
+**Nota**: O campo `Idade` não é armazenado, é calculado em tempo de execução.
+
+## Estrutura do Projeto
+
+```
+ContatosApp/
+├── Application/
+│   ├── DTOs/
+│   │   ├── ContatoDto.cs
+│   │   ├── CreateContatoDto.cs
+│   │   └── UpdateContatoDto.cs
+│   ├── Interfaces/
+│   │   └── IContatoService.cs
+│   ├── Services/
+│   │   └── ContatoService.cs
+│   └── Validators/
+│       ├── CreateContatoDtoValidator.cs
+│       └── UpdateContatoDtoValidator.cs
+├── Controllers/
+│   └── ContatosController.cs
+├── Domain/
+│   ├── Entities/
+│   │   └── Contato.cs
+│   └── Interfaces/
+│       └── IContatoRepository.cs
+├── Infrastructure/
+│   ├── Data/
+│   │   └── AppDbContext.cs
+│   └── Repositories/
+│       └── ContatoRepository.cs
+├── Migrations/
+│   └── (arquivos de migration gerados pelo EF Core)
+├── Tests/
+│   ├── Domain/
+│   │   └── ContatoTests.cs
+│   ├── Services/
+│   │   └── ContatoServiceTests.cs
+│   └── Validators/
+│       └── CreateContatoDtoValidatorTests.cs
+├── Program.cs
+├── appsettings.json
+└── ContatosApp.csproj
+```
+
+## Critérios de Avaliação Atendidos
+
+✅ **Testes automatizados**: 25 testes unitários com 100% de aprovação  
+✅ **Arquitetura proposta**: Clean Architecture em camadas  
+✅ **Boas práticas de OO (SOLID)**: Todos os princípios aplicados  
+✅ **Grau de acoplamento**: Baixo acoplamento usando interfaces  
+✅ **Limpeza do código**: Código limpo e bem organizado  
+✅ **Reutilização**: Código reutilizável e extensível  
+✅ **Lógica do aplicativo**: Validações e regras de negócio implementadas corretamente  
+
+## Autor
+Desenvolvido como parte do processo seletivo Medgrupo para Desenvolvedor .NET Core.

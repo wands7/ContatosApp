@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ContatosApp</name>
+    </assembly>
+    <members>
+        <member name="M:ContatosApp.Controllers.ContatosController.BuscarContatos">
+            <summary>
+            Buscar Contatos - Lista todos os contatos ativos
+            </summary>
+            <remarks>
+            Retorna uma lista com todos os contatos que estão com status ativo no sistema.
+            </remarks>
+            <response code="200">Lista de contatos retornada com sucesso</response>
+        </member>
+        <member name="M:ContatosApp.Controllers.ContatosController.BuscarContato(System.Int32)">
+            <summary>
+            Buscar Contato - Obtém os detalhes de um contato específico
+            </summary>
+            <remarks>
+            Retorna as informações completas de um contato com base no ID fornecido.
+            </remarks>
+            <param name="id">ID do contato a ser consultado</param>
+            <response code="200">Contato encontrado com sucesso</response>
+            <response code="404">Contato não encontrado</response>
+        </member>
+        <member name="M:ContatosApp.Controllers.ContatosController.RegistrarContato(ContatosApp.Application.DTOs.CreateContatoDto)">
+            <summary>
+            Registrar Contato - Cria um novo contato no sistema
+            </summary>
+            <remarks>
+            Cadastra um novo contato com os dados fornecidos. O contato deve ser maior de 18 anos.
+            </remarks>
+            <param name="dto">Dados do contato a ser criado</param>
+            <response code="201">Contato criado com sucesso</response>
+            <response code="400">Dados inválidos fornecidos</response>
+        </member>
+        <member name="M:ContatosApp.Controllers.ContatosController.AtualizarContato(System.Int32,ContatosApp.Application.DTOs.UpdateContatoDto)">
+            <summary>
+            Atualizar Contato - Atualiza os dados de um contato existente
+            </summary>
+            <remarks>
+            Atualiza as informações de um contato específico. Apenas contatos ativos podem ser atualizados.
+            </remarks>
+            <param name="id">ID do contato a ser atualizado</param>
+            <param name="dto">Novos dados do contato</param>
+            <response code="200">Contato atualizado com sucesso</response>
+            <response code="400">Dados inválidos fornecidos</response>
+            <response code="404">Contato não encontrado</response>
+        </member>
+        <member name="M:ContatosApp.Controllers.ContatosController.InativarContato(System.Int32)">
+            <summary>
+            Inativar Contato - Desativa um contato (soft delete)
+            </summary>
+            <remarks>
+            Marca um contato como inativo sem removê-lo permanentemente do banco de dados.
+            </remarks>
+            <param name="id">ID do contato a ser inativado</param>
+            <response code="204">Contato inativado com sucesso</response>
+            <response code="404">Contato não encontrado</response>
+        </member>
+        <member name="M:ContatosApp.Controllers.ContatosController.DeletarContato(System.Int32)">
+            <summary>
+            Deletar Contato - Exclui permanentemente um contato
+            </summary>
+            <remarks>
+            Remove permanentemente um contato do banco de dados. Esta ação não pode ser desfeita.
+            </remarks>
+            <param name="id">ID do contato a ser excluído</param>
+            <response code="204">Contato excluído com sucesso</response>
+            <response code="404">Contato não encontrado</response>
+        </member>
+        <member name="T:ContatosApp.Migrations.InitialCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:ContatosApp.Migrations.InitialCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ContatosApp.Migrations.InitialCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ContatosApp.Migrations.InitialCreate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:ContatosApp.Migrations.ChangeDataNascimentoToDate">
+            <inheritdoc />
+        </member>
+        <member name="M:ContatosApp.Migrations.ChangeDataNascimentoToDate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ContatosApp.Migrations.ChangeDataNascimentoToDate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ContatosApp.Migrations.ChangeDataNascimentoToDate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>
