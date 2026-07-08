@@ -17,8 +17,7 @@
         ],
         "StatusCode": 200
       }
-    ],
-    "EndpointName": "BuscarContatos"
+    ]
   },
   {
     "ContainingType": "ContatosApp.Controllers.ContatosController",
@@ -53,8 +52,7 @@
         ],
         "StatusCode": 400
       }
-    ],
-    "EndpointName": "RegistrarContato"
+    ]
   },
   {
     "ContainingType": "ContatosApp.Controllers.ContatosController",
@@ -89,8 +87,7 @@
         ],
         "StatusCode": 404
       }
-    ],
-    "EndpointName": "BuscarContato"
+    ]
   },
   {
     "ContainingType": "ContatosApp.Controllers.ContatosController",
@@ -139,8 +136,7 @@
         ],
         "StatusCode": 404
       }
-    ],
-    "EndpointName": "AtualizarContato"
+    ]
   },
   {
     "ContainingType": "ContatosApp.Controllers.ContatosController",
@@ -171,8 +167,7 @@
         ],
         "StatusCode": 404
       }
-    ],
-    "EndpointName": "DeletarContato"
+    ]
   },
   {
     "ContainingType": "ContatosApp.Controllers.ContatosController",
@@ -203,7 +198,6 @@
         ],
         "StatusCode": 404
       }
-    ],
-    "EndpointName": "InativarContato"
+    ]
   }
 ]

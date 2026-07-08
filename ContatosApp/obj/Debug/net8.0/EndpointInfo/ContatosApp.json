@@ -11,7 +11,7 @@
         "tags": [
           "Contatos"
         ],
-        "summary": "Buscar Contatos - Lista todos os contatos ativos",
+        "summary": "Listar contatos ativos",
         "description": "Retorna uma lista com todos os contatos que estão com status ativo no sistema.",
         "operationId": "BuscarContatos",
         "responses": {
@@ -50,7 +50,7 @@
         "tags": [
           "Contatos"
         ],
-        "summary": "Registrar Contato - Cria um novo contato no sistema",
+        "summary": "Registrar novo contato",
         "description": "Cadastra um novo contato com os dados fornecidos. O contato deve ser maior de 18 anos.",
         "operationId": "RegistrarContato",
         "requestBody": {
@@ -122,7 +122,7 @@
         "tags": [
           "Contatos"
         ],
-        "summary": "Buscar Contato - Obtém os detalhes de um contato específico",
+        "summary": "Consultar contato por ID",
         "description": "Retorna as informações completas de um contato com base no ID fornecido.",
         "operationId": "BuscarContato",
         "parameters": [
@@ -184,7 +184,7 @@
         "tags": [
           "Contatos"
         ],
-        "summary": "Atualizar Contato - Atualiza os dados de um contato existente",
+        "summary": "Atualizar contato existente",
         "description": "Atualiza as informações de um contato específico. Apenas contatos ativos podem ser atualizados.",
         "operationId": "AtualizarContato",
         "parameters": [
@@ -286,7 +286,7 @@
         "tags": [
           "Contatos"
         ],
-        "summary": "Deletar Contato - Exclui permanentemente um contato",
+        "summary": "Excluir contato permanentemente",
         "description": "Remove permanentemente um contato do banco de dados. Esta ação não pode ser desfeita.",
         "operationId": "DeletarContato",
         "parameters": [
@@ -333,7 +333,7 @@
         "tags": [
           "Contatos"
         ],
-        "summary": "Inativar Contato - Desativa um contato (soft delete)",
+        "summary": "Inativar contato",
         "description": "Marca um contato como inativo sem removê-lo permanentemente do banco de dados.",
         "operationId": "InativarContato",
         "parameters": [

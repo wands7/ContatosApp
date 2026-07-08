@@ -7,12 +7,19 @@
       "RelativeMoniker": "D:0:0:{8166D499-4230-E8A9-EAEC-B8F77118D526}|ContatosApp\\ContatosApp.csproj|solutionrelative:contatosapp\\controllers\\contatoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8166D499-4230-E8A9-EAEC-B8F77118D526}|ContatosApp\\ContatosApp.csproj|c:\\users\\wanderson\\source\\repos\\contatosapp\\contatosapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{8166D499-4230-E8A9-EAEC-B8F77118D526}|ContatosApp\\ContatosApp.csproj|solutionrelative:contatosapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Wanderson\\.copilot\\plans\\plan-sistema-de-gerenciamento-de-contatos-api-rest-.net-8.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownSecurePreview"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8166D499-4230-E8A9-EAEC-B8F77118D526}|ContatosApp\\ContatosApp.csproj|c:\\users\\wanderson\\source\\repos\\contatosapp\\contatosapp\\application\\services\\contatoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8166D499-4230-E8A9-EAEC-B8F77118D526}|ContatosApp\\ContatosApp.csproj|solutionrelative:contatosapp\\application\\services\\contatoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{8166D499-4230-E8A9-EAEC-B8F77118D526}|ContatosApp\\ContatosApp.csproj|c:\\users\\wanderson\\source\\repos\\contatosapp\\contatosapp\\contatosapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{8166D499-4230-E8A9-EAEC-B8F77118D526}|ContatosApp\\ContatosApp.csproj|solutionrelative:contatosapp\\contatosapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8166D499-4230-E8A9-EAEC-B8F77118D526}|ContatosApp\\ContatosApp.csproj|c:\\users\\wanderson\\source\\repos\\contatosapp\\contatosapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8166D499-4230-E8A9-EAEC-B8F77118D526}|ContatosApp\\ContatosApp.csproj|solutionrelative:contatosapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,33 +29,57 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "ContatosApp",
-              "DocumentMoniker": "C:\\Users\\Wanderson\\source\\repos\\ContatosApp\\ContatosApp\\ContatosApp.csproj",
-              "RelativeDocumentMoniker": "ContatosApp\\ContatosApp.csproj",
-              "ToolTip": "C:\\Users\\Wanderson\\source\\repos\\ContatosApp\\ContatosApp\\ContatosApp.csproj",
-              "RelativeToolTip": "ContatosApp\\ContatosApp.csproj",
-              "ViewState": "AgIAAAcAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-07-08T15:53:08.897Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\Wanderson\\source\\repos\\ContatosApp\\ContatosApp\\Program.cs",
               "RelativeDocumentMoniker": "ContatosApp\\Program.cs",
               "ToolTip": "C:\\Users\\Wanderson\\source\\repos\\ContatosApp\\ContatosApp\\Program.cs",
               "RelativeToolTip": "ContatosApp\\Program.cs",
-              "ViewState": "AgIAACwAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACcAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-08T15:52:00.041Z",
+              "WhenOpened": "2026-07-08T16:04:58.536Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ContatosApp",
+              "DocumentMoniker": "C:\\Users\\Wanderson\\source\\repos\\ContatosApp\\ContatosApp\\ContatosApp.csproj",
+              "RelativeDocumentMoniker": "ContatosApp\\ContatosApp.csproj",
+              "ToolTip": "C:\\Users\\Wanderson\\source\\repos\\ContatosApp\\ContatosApp\\ContatosApp.csproj",
+              "RelativeToolTip": "ContatosApp\\ContatosApp.csproj",
+              "ViewState": "AgIAAAwAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-07-08T16:04:55.61Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "plan-sistema-de-gerenciamento-de-contatos-api-rest-.net-8.md [Preview]",
+              "DocumentMoniker": "C:\\Users\\Wanderson\\.copilot\\plans\\plan-sistema-de-gerenciamento-de-contatos-api-rest-.net-8.md",
+              "RelativeDocumentMoniker": "..\\..\\..\\.copilot\\plans\\plan-sistema-de-gerenciamento-de-contatos-api-rest-.net-8.md",
+              "ToolTip": "C:\\Users\\Wanderson\\.copilot\\plans\\plan-sistema-de-gerenciamento-de-contatos-api-rest-.net-8.md [Preview]",
+              "RelativeToolTip": "..\\..\\..\\.copilot\\plans\\plan-sistema-de-gerenciamento-de-contatos-api-rest-.net-8.md [Preview]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-07-08T16:03:46.209Z",
+              "EditorCaption": " [Preview]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ContatoService.cs",
+              "DocumentMoniker": "C:\\Users\\Wanderson\\source\\repos\\ContatosApp\\ContatosApp\\Application\\Services\\ContatoService.cs",
+              "RelativeDocumentMoniker": "ContatosApp\\Application\\Services\\ContatoService.cs",
+              "ToolTip": "C:\\Users\\Wanderson\\source\\repos\\ContatosApp\\ContatosApp\\Application\\Services\\ContatoService.cs",
+              "RelativeToolTip": "ContatosApp\\Application\\Services\\ContatoService.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAewCsAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-08T15:59:18.983Z"
             },
             {
               "$type": "Document",
@@ -58,9 +89,9 @@
               "RelativeDocumentMoniker": "ContatosApp\\Controllers\\ContatosController.cs",
               "ToolTip": "C:\\Users\\Wanderson\\source\\repos\\ContatosApp\\ContatosApp\\Controllers\\ContatosController.cs",
               "RelativeToolTip": "ContatosApp\\Controllers\\ContatosController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEAAAABMAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEgAAAAHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-08T15:47:54.698Z",
+              "WhenOpened": "2026-07-08T15:58:49.959Z",
               "EditorCaption": ""
             }
           ]

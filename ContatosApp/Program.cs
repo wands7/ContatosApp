@@ -38,6 +38,8 @@ builder.Services.AddSwaggerGen(c =>
         Description = "API REST para gerenciamento de contatos"
     });
 
+    c.EnableAnnotations();
+
     // Incluir comentários XML
     var xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
     var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);

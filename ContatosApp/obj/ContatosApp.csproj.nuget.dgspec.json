@@ -84,6 +84,10 @@
               "target": "Package",
               "version": "[6.6.2, )"
             },
+            "Swashbuckle.AspNetCore.Annotations": {
+              "target": "Package",
+              "version": "[6.6.2, )"
+            },
             "xunit": {
               "target": "Package",
               "version": "[2.6.3, )"

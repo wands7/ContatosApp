@@ -228,4 +228,6 @@ C:\Users\Wanderson\source\repos\ContatosApp\ContatosApp\obj\Debug\net8.0\Contato
 C:\Users\Wanderson\source\repos\ContatosApp\ContatosApp\obj\Debug\net8.0\ref\ContatosApp.dll
 C:\Users\Wanderson\source\repos\ContatosApp\ContatosApp\bin\Debug\net8.0\ContatosApp.xml
 C:\Users\Wanderson\source\repos\ContatosApp\ContatosApp\obj\Debug\net8.0\ContatosApp.xml
+C:\Users\Wanderson\source\repos\ContatosApp\ContatosApp\bin\Debug\net8.0\Swashbuckle.AspNetCore.Annotations.dll
+C:\Users\Wanderson\source\repos\ContatosApp\ContatosApp\obj\Debug\net8.0\ContatosApp.sourcelink.json
 C:\Users\Wanderson\source\repos\ContatosApp\ContatosApp\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

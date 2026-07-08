@@ -6,7 +6,7 @@
     <members>
         <member name="M:ContatosApp.Controllers.ContatosController.BuscarContatos">
             <summary>
-            Buscar Contatos - Lista todos os contatos ativos
+            Listar contatos ativos
             </summary>
             <remarks>
             Retorna uma lista com todos os contatos que estão com status ativo no sistema.
@@ -15,7 +15,7 @@
         </member>
         <member name="M:ContatosApp.Controllers.ContatosController.BuscarContato(System.Int32)">
             <summary>
-            Buscar Contato - Obtém os detalhes de um contato específico
+            Consultar contato por ID
             </summary>
             <remarks>
             Retorna as informações completas de um contato com base no ID fornecido.
@@ -26,7 +26,7 @@
         </member>
         <member name="M:ContatosApp.Controllers.ContatosController.RegistrarContato(ContatosApp.Application.DTOs.CreateContatoDto)">
             <summary>
-            Registrar Contato - Cria um novo contato no sistema
+            Registrar novo contato
             </summary>
             <remarks>
             Cadastra um novo contato com os dados fornecidos. O contato deve ser maior de 18 anos.
@@ -37,7 +37,7 @@
         </member>
         <member name="M:ContatosApp.Controllers.ContatosController.AtualizarContato(System.Int32,ContatosApp.Application.DTOs.UpdateContatoDto)">
             <summary>
-            Atualizar Contato - Atualiza os dados de um contato existente
+            Atualizar contato existente
             </summary>
             <remarks>
             Atualiza as informações de um contato específico. Apenas contatos ativos podem ser atualizados.
@@ -50,7 +50,7 @@
         </member>
         <member name="M:ContatosApp.Controllers.ContatosController.InativarContato(System.Int32)">
             <summary>
-            Inativar Contato - Desativa um contato (soft delete)
+            Inativar contato
             </summary>
             <remarks>
             Marca um contato como inativo sem removê-lo permanentemente do banco de dados.
@@ -61,7 +61,7 @@
         </member>
         <member name="M:ContatosApp.Controllers.ContatosController.DeletarContato(System.Int32)">
             <summary>
-            Deletar Contato - Exclui permanentemente um contato
+            Excluir contato permanentemente
             </summary>
             <remarks>
             Remove permanentemente um contato do banco de dados. Esta ação não pode ser desfeita.

@@ -1,11 +1,12 @@
 using ContatosApp.Application.DTOs;
 using ContatosApp.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace ContatosApp.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api")]
 public class ContatosController : ControllerBase
 {
     private readonly IContatoService _service;
@@ -16,13 +17,14 @@ public class ContatosController : ControllerBase
     }
 
     /// <summary>
-    /// Buscar Contatos - Lista todos os contatos ativos
+    /// Listar contatos ativos
     /// </summary>
     /// <remarks>
     /// Retorna uma lista com todos os contatos que estão com status ativo no sistema.
     /// </remarks>
     /// <response code="200">Lista de contatos retornada com sucesso</response>
-    [HttpGet(Name = "BuscarContatos")]
+    [HttpGet("buscaContatos")]
+    [SwaggerOperation(OperationId = "BuscarContatos", Summary = "Listar contatos ativos")]
     [ProducesResponseType(typeof(IEnumerable<ContatoDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<ContatoDto>>> BuscarContatos()
     {
@@ -31,7 +33,7 @@ public class ContatosController : ControllerBase
     }
 
     /// <summary>
-    /// Buscar Contato - Obtém os detalhes de um contato específico
+    /// Consultar contato por ID
     /// </summary>
     /// <remarks>
     /// Retorna as informações completas de um contato com base no ID fornecido.
@@ -39,7 +41,8 @@ public class ContatosController : ControllerBase
     /// <param name="id">ID do contato a ser consultado</param>
     /// <response code="200">Contato encontrado com sucesso</response>
     /// <response code="404">Contato não encontrado</response>
-    [HttpGet("{id}", Name = "BuscarContato")]
+    [HttpGet("buscaContato/{id}")]
+    [SwaggerOperation(OperationId = "BuscarContato", Summary = "Consultar contato")]
     [ProducesResponseType(typeof(ContatoDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ContatoDto>> BuscarContato(int id)
@@ -53,7 +56,7 @@ public class ContatosController : ControllerBase
     }
 
     /// <summary>
-    /// Registrar Contato - Cria um novo contato no sistema
+    /// Registrar novo contato
     /// </summary>
     /// <remarks>
     /// Cadastra um novo contato com os dados fornecidos. O contato deve ser maior de 18 anos.
@@ -61,7 +64,8 @@ public class ContatosController : ControllerBase
     /// <param name="dto">Dados do contato a ser criado</param>
     /// <response code="201">Contato criado com sucesso</response>
     /// <response code="400">Dados inválidos fornecidos</response>
-    [HttpPost(Name = "RegistrarContato")]
+    [HttpPost("registrarContato")]
+    [SwaggerOperation(OperationId = "RegistrarContato", Summary = "Registrar contato")]
     [ProducesResponseType(typeof(ContatoDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<ContatoDto>> RegistrarContato([FromBody] CreateContatoDto dto)
@@ -74,7 +78,7 @@ public class ContatosController : ControllerBase
     }
 
     /// <summary>
-    /// Atualizar Contato - Atualiza os dados de um contato existente
+    /// Atualizar contato existente
     /// </summary>
     /// <remarks>
     /// Atualiza as informações de um contato específico. Apenas contatos ativos podem ser atualizados.
@@ -84,7 +88,8 @@ public class ContatosController : ControllerBase
     /// <response code="200">Contato atualizado com sucesso</response>
     /// <response code="400">Dados inválidos fornecidos</response>
     /// <response code="404">Contato não encontrado</response>
-    [HttpPut("{id}", Name = "AtualizarContato")]
+    [HttpPut("atualizarContato/{id}")]
+    [SwaggerOperation(OperationId = "AtualizarContato", Summary = "Atualizar contato")]
     [ProducesResponseType(typeof(ContatoDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -102,7 +107,7 @@ public class ContatosController : ControllerBase
     }
 
     /// <summary>
-    /// Inativar Contato - Desativa um contato (soft delete)
+    /// Inativar contato
     /// </summary>
     /// <remarks>
     /// Marca um contato como inativo sem removê-lo permanentemente do banco de dados.
@@ -110,7 +115,8 @@ public class ContatosController : ControllerBase
     /// <param name="id">ID do contato a ser inativado</param>
     /// <response code="204">Contato inativado com sucesso</response>
     /// <response code="404">Contato não encontrado</response>
-    [HttpPatch("{id}/desativar", Name = "InativarContato")]
+    [HttpPatch("inativarContato/{id}")]
+    [SwaggerOperation(OperationId = "InativarContato", Summary = "Inativar contato")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> InativarContato(int id)
@@ -124,7 +130,7 @@ public class ContatosController : ControllerBase
     }
 
     /// <summary>
-    /// Deletar Contato - Exclui permanentemente um contato
+    /// Excluir contato permanentemente
     /// </summary>
     /// <remarks>
     /// Remove permanentemente um contato do banco de dados. Esta ação não pode ser desfeita.
@@ -132,7 +138,8 @@ public class ContatosController : ControllerBase
     /// <param name="id">ID do contato a ser excluído</param>
     /// <response code="204">Contato excluído com sucesso</response>
     /// <response code="404">Contato não encontrado</response>
-    [HttpDelete("{id}", Name = "DeletarContato")]
+    [HttpDelete("deletarContato/{id}")]
+    [SwaggerOperation(OperationId = "DeletarContato", Summary = "Excluir contato")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> DeletarContato(int id)
